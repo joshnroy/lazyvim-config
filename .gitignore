@@ -1,0 +1,17 @@
+# Neovim generated
+.tests
+doc/tags
+debug
+.repro
+*.log
+data
+plugin/
+
+# Claude Code local settings
+.claude/
+
+# OS files
+.DS_Store
+
+# Local overrides
+lua/config/local.lua
