@@ -2,12 +2,11 @@
 
 Personal Neovim configuration built on [LazyVim](https://lazyvim.github.io/).
 
-## Stack Support
+## Prerequisites
 
-- **Python** (Flask) -- pyright, ruff, black, isort via `lang.python`
-- **TypeScript/React** (Next.js 15) -- vtsls, prettier via `lang.typescript`
-- **JSON/YAML/Markdown** -- language servers and treesitter
-- **GitHub Copilot** -- inline completions + chat
+- Neovim 0.11+ (`brew install neovim`)
+- lazygit (`brew install lazygit`) -- for `<Space>gg` git UI
+- A [GitHub account](https://github.com/settings/copilot) with Copilot Free enabled
 
 ## Setup
 
@@ -16,16 +15,39 @@ Personal Neovim configuration built on [LazyVim](https://lazyvim.github.io/).
 3. Open Neovim: `nvim` (lazy.nvim installs plugins automatically)
 4. Authenticate Copilot: `:Copilot auth`
 
+## LazyVim Extras
+
+| Extra | What it provides |
+|-------|-----------------|
+| `ai.copilot` | Inline ghost-text completions |
+| `ai.copilot-chat` | Copilot Chat panel (`<Space>aa`) |
+| `formatting.prettier` | Prettier for JS/TS/JSON/CSS/HTML |
+| `lang.json` | JSON language server + SchemaStore |
+| `lang.markdown` | markdownlint + markdown-preview |
+| `lang.python` | pyright LSP, ruff, black, isort |
+| `lang.typescript` | vtsls LSP (modern tsserver replacement) |
+| `lang.yaml` | yaml-language-server + yamllint |
+
+## Custom Options
+
+- **Autoformat disabled** -- format manually with `<Space>cf`
+- **scrolloff = 8** -- more vertical/horizontal context when scrolling
+
+## Custom Autocmds
+
+- **No auto-comment continuation** -- pressing Enter after a comment line won't insert another comment prefix
+
 ## Custom Keymaps
 
 | Key | Mode | Action |
 |-----|------|--------|
-| `<leader>w` | Normal | Save file |
-| `<leader>x` | Normal | Close buffer |
-| `<C-d>` / `<C-u>` | Normal | Scroll half-page (centered) |
-| `n` / `N` | Normal | Next/prev search (centered) |
-| `J` / `K` | Visual | Move lines up/down |
-| `<leader>p` | Visual | Paste without overwrite |
+| `<Space>w` | Normal | Save file |
+| `<Space>x` | Normal | Close buffer |
 | `<C-a>` | Normal | Select all |
+| `<Space>p` | Visual | Paste without overwriting register |
 
-All [LazyVim default keymaps](https://www.lazyvim.org/keymaps) also apply.
+All [LazyVim default keymaps](https://www.lazyvim.org/keymaps) also apply. Press `<Space>` and wait for which-key to see all available bindings.
+
+## Formatting
+
+Prettier is configured via conform.nvim for: JavaScript, TypeScript, JSX, TSX, JSON, CSS, HTML. Config in `lua/plugins/formatting.lua`.
